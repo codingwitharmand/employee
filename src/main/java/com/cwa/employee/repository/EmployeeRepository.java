@@ -14,4 +14,6 @@ public interface EmployeeRepository extends CrudRepository<Employee, Long> {
 
     @NativeQuery("SELECT e.* FROM employees e JOIN addresses a ON e.address_id = a.id WHERE a.city = :city")
     List<Employee> findAllByCity(String city);
+
+    List<Employee> findAllBySalaryGreaterThan(Double salary);
 }
