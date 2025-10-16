@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -24,5 +25,5 @@ public class Project {
     private String name;
 
     @ManyToMany(mappedBy = "projects")
-    private Set<Employee> employees;
+    private Set<Employee> employees = new HashSet<>();
 }
