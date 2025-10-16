@@ -1,0 +1,28 @@
+###
+GET http://localhost:8080/api/addresses
+
+###
+GET http://localhost:8080/api/addresses/3
+
+###
+POST http://localhost:8080/api/addresses
+Content-Type: application/json
+
+{
+  "street": "12 rue Pascal",
+  "city": "Paris",
+  "postalCode": "75000"
+}
+
+###
+PUT http://localhost:8080/api/addresses/3
+Content-Type: application/json
+
+{
+  "street": "12 rue Descartes",
+  "city": "Paris",
+  "postalCode": "75000"
+}
+
+###
+DELETE http://localhost:8080/api/addresses/4
