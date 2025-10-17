@@ -1,5 +1,6 @@
 package com.cwa.employee.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,6 +15,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Table(name = "addresses")
+@JsonIgnoreProperties({"employee"})
 public class Address {
 
     @Id

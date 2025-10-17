@@ -1,5 +1,6 @@
 package com.cwa.employee.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,6 +18,7 @@ import java.util.Set;
 @Getter
 @Setter
 @Table(name = "departments")
+@JsonIgnoreProperties({"employees"})
 public class Department {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

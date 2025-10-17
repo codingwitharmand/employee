@@ -1,2 +1,5 @@
 ###
-GET http://localhost:8080/api/employees/onboard
+GET http://localhost:8080/api/employees?sortBy=jobTitle
+
+###
+GET http://localhost:8080/api/employees/paginate?page=1&sortBy=jobTitle&size=3

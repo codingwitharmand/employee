@@ -8,10 +8,14 @@ import com.cwa.employee.repository.AddressRepository;
 import com.cwa.employee.repository.DepartmentRepository;
 import com.cwa.employee.repository.EmployeeRepository;
 import com.cwa.employee.repository.ProjectRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 public class EmployeeService {
@@ -60,5 +64,21 @@ public class EmployeeService {
         employee.getProjects().add(savedProject);
 
         employeeRepository.save(employee);
+    }
+
+    public List<Employee> getAllSortedEmployees(String sortBy, String direction) {
+        final var sort = "desc".equalsIgnoreCase(direction)
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        return employeeRepository.findAll(sort);
+    }
+
+    public Page<Employee> getAllEmployees(int page, int size, String sortBy, String direction) {
+        final var sort = "desc".equalsIgnoreCase(direction)
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+        var pageable = PageRequest.of(page, size, sort);
+        return employeeRepository.findAll(pageable);
     }
 }
