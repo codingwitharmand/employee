@@ -24,6 +24,8 @@ public class Project {
 
     private String name;
 
+    private String description;
+
     @ManyToMany(mappedBy = "projects")
     private Set<Employee> employees = new HashSet<>();
 }
